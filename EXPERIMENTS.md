@@ -15,14 +15,14 @@ Hypothesis → change → result entries grounded in [runs.jsonl](runs.jsonl).
 
 ---
 
-## Experiment 2: Multi-Character TTS vs. Rate-Limit-Safe Single Narrator
+## Experiment 2: Character-Dialogue TTS vs. API Rate Limits
 
 **Date:** 2026-11-25 – 2026-11-26
 **Stage:** `narration`
-**Hypothesis:** Consolidating multi-character dialogue into a single third-person narrator (`narrator`, voice `Charon`) with 30s inter-request pacing and SHA-1 caching will avoid exhausting the Gemini free-tier 3 RPM / 10 RPD limits.
-**Change:** Added `time.sleep(30)` and `.cache.json` hashing in `pipeline/narration.py`, then refactored `storyboard.json` from multi-character dialogue (8 lines across 3 voices) to 7 cohesive narrator lines.
-**Result:** Earlier multi-character runs hit `429 RESOURCE_EXHAUSTED` 8 times (`runs.jsonl`); caching preserved completed WAVs (31 total ok calls, avg 7.32s) and single-narrator structure fits within 10 RPD.
-**Conclusion:** Single-narrator storytelling is more reliable on free-tier quotas and produces a cleaner documentary arc.
+**Hypothesis:** Per-line character dialogue with inter-request pacing and SHA-1 caching can preserve the drama of multiple voices while avoiding avoidable Gemini free-tier quota failures.
+**Change:** Added per-line cache hashing and pacing in `pipeline/narration.py`. The current `storyboard.json` uses three character voices: Charon for Menelik II, Kore for Empress Taytu, and Fenrir for Count Antonelli.
+**Result:** Earlier runs hit `429 RESOURCE_EXHAUSTED` 8 times (`runs.jsonl`). Caching preserved completed WAVs (31 total ok calls, avg 7.32s), but a completely uncached dialogue run still requires enough quota for every line.
+**Conclusion:** Character dialogue is the intended storytelling format; 60-second pacing and caching improve reliability but do not remove the Gemini free-tier quota constraint.
 
 ---
 

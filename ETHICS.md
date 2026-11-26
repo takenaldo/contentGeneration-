@@ -6,12 +6,14 @@ This film depicts real 19th-century historical figures from 1890 (*Emperor Menel
 
 - **Historical Likeness Disclosure:** Because the keyframe and motion models generate visual depictions of named historical figures, **historical likenesses may exist** in the rendered imagery. These depictions are artistic interpretations based on historical descriptions (royal shamma, velvet cape, netela, 19th-century diplomatic uniform) and are not archival photographs.
 - **No Living Person Likeness or Voice Cloning:** No living person's face, likeness, or cloned voice is used anywhere in the pipeline.
-- **Synthetic Narration:** The story is narrated by a single prebuilt synthetic voice (`Charon` via Gemini 3.8 Flash TTS) rather than impersonating historical or living speakers.
+- **Synthetic Dialogue:** Scene dialogue is generated with prebuilt synthetic voices (`Charon`, `Kore`, and `Fenrir` via Gemini 3.8 Flash TTS). These voices dramatize historical figures and are not intended to impersonate recorded voices or claim historical authenticity.
 
 | Subject | What is generated | Consent given? | Date | Notes |
 |---------|------------------|----------------|------|-------|
 | Historical figures (Menelik II, Empress Taytu, Count Antonelli) | Illustrated keyframes (`SC01`–`SC07`) & motion clips | N/A (19th-century historical figures) | 2026-11-25 | Artistic depictions; historical likenesses may exist |
-| Story Narration (`narrator`) | Prebuilt synthetic TTS voice (`Charon`) | N/A (prebuilt synthetic voice) | 2026-11-26 | No voice cloning |
+| Character dialogue (`menelik_ii`) | Prebuilt synthetic TTS voice (`Charon`) | N/A (prebuilt synthetic voice) | 2026-11-26 | No voice cloning; dramatic interpretation |
+| Character dialogue (`empress_taytu`) | Prebuilt synthetic TTS voice (`Kore`) | N/A (prebuilt synthetic voice) | 2026-11-26 | No voice cloning; dramatic interpretation |
+| Character dialogue (`count_antonelli`) | Prebuilt synthetic TTS voice (`Fenrir`) | N/A (prebuilt synthetic voice) | 2026-11-26 | No voice cloning; dramatic interpretation |
 
 ## Model Licences
 

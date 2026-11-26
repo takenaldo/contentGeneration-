@@ -1,6 +1,6 @@
 # AI-Content Generation: The Heritage Short
 
-A modular, step-by-step Python pipeline that turns [storyboard.json](storyboard.json) into a finished short film (*"The Treaty of Wuchale: A Line Drawn in Iron"*), exported in both **16:9** and **9:16** with third-person historical narration, generated keyframes, motion clips, score, subtitles, loudness normalisation, and an AI disclosure end card.
+A modular, step-by-step Python pipeline that turns [storyboard.json](storyboard.json) into a finished short film (*"The Treaty of Wuchale: A Line Drawn in Iron"*), exported in both **16:9** and **9:16** with character dialogue, generated keyframes, motion clips, score, subtitles, loudness normalisation, and an AI disclosure end card.
 
 ## Quick Start (One-Command Run)
 
@@ -63,7 +63,7 @@ python smoke_test.py --all
 
 ## Key Practical Notes & Constraints
 
-- **Single-narrator storyline & opening title:** `storyboard.json` uses a single historical narrator (`speaker: "narrator"`) rather than multi-character dialogue to keep Gemini TTS usage within the free-tier **10 requests/day (RPD)** and **3 requests/minute (RPM)** caps. Scene 1 (`SC01`) features an Ethiopian flag visual and renders the `"ADWA, But Why?"` title overlay via FFmpeg `drawtext`.
+- **Dialogue-based narration:** `storyboard.json` represents the spoken story as scene dialogue across Menelik II, Empress Taytu, and Count Antonelli. `pipeline/narration.py` generates a separate TTS WAV for every dialogue line and assigns a character-specific prebuilt voice. Scene 1 (`SC01`) provides the opening historical epilogue text as an on-screen title.
 - **Shots default to Ken Burns (`--wan` opt-in):** Running `Wan-AI/Wan2.2-TI2V-5B-Diffusers` on Kaggle T4 GPUs took ~7.2 minutes per shot (~50 minutes total for 7 shots at `512x288`, 33 frames). `pipeline/shots.py` now defaults to fast FFmpeg Ken Burns over keyframes, and only invokes Wan 2.2 when `--wan` (or `USE_WAN=1`) is set.
 - **Hugging Face Inference vs. Hub:** Serverless HF Inference endpoints (`router.huggingface.co`) returned `403`/`400` errors for `musicgen-small` and `Wan2.2-TI2V-5B`; `HF_TOKEN` is used for authenticated Hub model downloads in Kaggle notebooks instead.
 

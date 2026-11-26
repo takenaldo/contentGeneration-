@@ -12,7 +12,7 @@ Measured latency and GPU/CPU time per stage from [runs.jsonl](runs.jsonl), with 
 | Assembly | FFmpeg (local CPU, 16:9 + 9:16) | 1 | 35.94 s | 35.94 s | Local CPU | \$0.00 |
 
 **Observed Free-Tier & Platform Limits (2026-11-25 – 2026-11-26):**
-- **Gemini API (`gemini-3.8-flash-tts`):** Strict **3 requests/minute (RPM)** and **10 requests/day (RPD)** on the free tier (`429 RESOURCE_EXHAUSTED` hit 8 times in `runs.jsonl`). Free-tier quota exhausts quickly during multi-take or multi-character runs, requiring a 30s delay between requests and single-narrator consolidation.
+- **Gemini API (`gemini-3.8-flash-tts`):** Strict **3 requests/minute (RPM)** and **10 requests/day (RPD)** on the free tier (`429 RESOURCE_EXHAUSTED` hit 8 times in `runs.jsonl`). Because the storyboard is dialogue-based, each character line is a separate TTS request; repeated uncached lines can exhaust quota quickly. The pipeline uses 60-second pacing between requests and SHA-1 caching to reduce repeated calls.
 - **Hugging Face Inference API (`router.huggingface.co`):** Returned `403 Forbidden` (read-only token) and `400 Bad Request` on `facebook/musicgen-small` (3 errors) and `Wan-AI/Wan2.2-TI2V-5B` (8 errors). `HF_TOKEN` is used for authenticated Hub model downloads instead.
 - **Kaggle T4 GPU (`Wan2.2-TI2V-5B-Diffusers`):** ~7.2 minutes per shot at `512x288`, 33 frames, 20 steps (~50.2 minutes for 7 shots). Higher resolutions (`832x480`, 81 frames) hit `OutOfMemoryError` on 15 GB T4 VRAM.
 - **Cloudflare Workers AI (`@cf/black-forest-labs/flux-1-schnell`):** 7 keyframes generated in 21.43s total with zero rate-limit errors.

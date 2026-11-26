@@ -20,7 +20,7 @@ Real blockers encountered during development, what was tried, and how each was r
 **Stage:** `narration` (`gemini-3.8-flash-tts`)
 **What broke:** Finding free, high-quality TTS models was difficult, and Gemini TTS free-tier limits ran out very quickly — hitting `429 RESOURCE_EXHAUSTED` 8 times in `runs.jsonl` on both **3 requests/minute (RPM)** and **10 requests/day (RPD)**. Multi-character dialogue with retries easily burned through the entire daily quota before finishing all scenes.
 **What I tried:** Added `time.sleep(30)` between TTS calls, `@retry(max_attempts=3, backoff_s=2.0)`, and SHA-1 content-hash caching (`outputs/narration/.cache.json`).
-**What fixed it / workaround:** Caching prevents re-spending quota on unchanged lines, and `storyboard.json` was refactored from multi-character dialogue to a single historical narrator (7 lines total, 1 per scene) so a full run fits inside the 10 RPD free-tier ceiling.
+**What fixed it / workaround:** Caching prevents re-spending quota on unchanged lines. Dialogue remains character-based, with separate WAV files for each line across Menelik II, Empress Taytu, and Count Antonelli, and the 60-second pacing plus cache reduces repeated requests. Quota limits remain a constraint for a full uncached run.
 
 ---
 

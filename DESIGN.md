@@ -10,7 +10,7 @@
 
 ### Storytelling Approach
 
-- **Narrated Documentary Format:** Rather than splitting audio across multiple character voices, the story is delivered by a single third-person historical narrator (`narrator`, voice `Charon`). This keeps the pacing cohesive, avoids jarring synthetic dialogue exchanges, and stays within free-tier TTS daily quotas.
+- **Dialogue-Driven Historical Drama:** The story is delivered through in-character dialogue, with Menelik II voiced by Charon, Empress Taytu Betul by Kore, and Count Pietro Antonelli by Fenrir. `pipeline/narration.py` generates each line separately so pacing, delivery, and character voice remain tied to the scene.
 - **Visual Contrast:** Warm candlelit and sunbeam amber across Ethiopian royal textiles (`Menelik II`, `Empress Taytu Betul`) contrasted against cold metallic shadows and rigid European diplomatic framing (`Count Antonelli`).
 - **Musical Arc:** Two continuous instrumental cues generated with `facebook/musicgen-small` — `MUS_01_TENSION` (low cello drone, masinko, soft pulse) crossfading into `MUS_02_DEFIANCE` (kebero drum, low strings, embilta horn) at Empress Taytu's intervention.
 
@@ -25,7 +25,7 @@
 |-------------|----------------|------------------|
 | Pending     | —              | —                |
 
-**Changes made to storyboard:** Storyboard was revised prior to user testing to replace multi-character dialogue with single-narrator storytelling for tighter pacing and free-tier TTS reliability.
+**Changes made to storyboard:** Dialogue and delivery directions for Menelik II, Empress Taytu, and Count Antonelli should be reviewed during user testing for historical clarity and vocal differentiation.
 
 ---
 
