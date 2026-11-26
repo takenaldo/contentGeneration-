@@ -8,22 +8,28 @@ A modular, step-by-step Python pipeline that turns [storyboard.json](storyboard.
 # 1. Clone and enter the repo
 git clone <repo-url> && cd contentGeneration
 
-# 2. Create and activate the virtual environment
+# 2. Prerequisites: Python 3.10+, FFmpeg/ffprobe, and network access
+
+# 3. Create and activate the virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 3. Install dependencies
+# 4. Install dependencies
 pip install -r requirements.txt
 
-# 4. Configure API keys
+# 5. Configure API keys
 cp .env.example .env
 # Edit .env with GEMINI_API_KEY, CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN,
 # and optionally HF_TOKEN, KAGGLE_USERNAME / KAGGLE_API_TOKEN for GPU notebooks
 
-# 5. Run the full pipeline end to end
+# 6. Run validation, dialogue, keyframes, shots, music, and assembly
 python start.py
 # (or: make film)
 ```
+
+The command is intended to run from a clean clone. API credentials are optional for
+fallback stages, but a full uncached run needs the relevant keys. The pipeline creates
+`outputs/` artifacts and appends model measurements to `runs.jsonl`.
 
 ## Step-by-Step & Interactive Usage
 

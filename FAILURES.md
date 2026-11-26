@@ -65,3 +65,33 @@ Real blockers encountered during development, what was tried, and how each was r
 **What broke:** FFmpeg failed with `Stream specifier 'voice_bus' ... matches no streams` and `Parsed_sidechaincompress: No channel layout for input 1`.
 **What I tried:** Inspected the generated `outputs/timeline_16x9.ffscript`. `[voice_bus]` was referenced twice, and `anullsrc` lacked an explicit `aformat` before `sidechaincompress`.
 **What fixed it / workaround:** Added `aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[voice_sc][voice_mix]` in `pipeline/assemble.py` so `[voice_bus]` is explicitly formatted and split cleanly.
+
+---
+
+## Failure 7: Character Face and Costume Consistency
+
+**Date:** 2026-11-25 – 2026-11-26
+**Stage:** `keyframes` / `shots`
+**What broke:** Reviewer feedback reported that the room lighting was too dominant and synthetic faces were not sufficiently close to identifiable historical likenesses.
+**What I tried:** Prompts combine `project.visual_style`, camera settings, scene descriptions, and character `visual_notes`; existing keyframes are cached and prompts are exported for external review.
+**What fixed it / workaround:** The stage was re-run with specific likeness and costume notes. Full archival identity could not be guaranteed, so the ethics text labels the output as artistic interpretation.
+
+---
+
+## Failure 8: Ambiguous and Incorrect Historical/Linguistic Wording
+
+**Date:** 2026-11-26
+**Stage:** `validate` / `narration`
+**What broke:** The storyboard had a duplicated language field, a malformed Amharic/Italian paraphrase in SC03, and questionable date wording.
+**What I tried:** Reviewed scene text and separated structural validation from semantic historical review.
+**What fixed it / workaround:** The malformed line was identified and retained as a flagged issue because no verified translation source was present. Schema validation cannot prove historical accuracy; it requires manual evidence review before release.
+
+---
+
+## Failure 9: Existing Assets Can Hide Broken Caches
+
+**Date:** 2026-11-26
+**Stage:** `narration` / `keyframes` / `shots` / `music`
+**What broke:** Output existence alone can make a rerun look successful even when an old asset does not match the latest storyboard or intended provider.
+**What I tried:** Narration uses a content hash; keyframes, shots, and music currently skip only by output existence.
+**What fixed it / workaround:** Narration reliably regenerates changed lines. Other stages require deleting the relevant output file to force regeneration; successful generation is documented by `runs.jsonl`.

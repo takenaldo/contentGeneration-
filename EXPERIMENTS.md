@@ -67,3 +67,47 @@ Hypothesis → change → result entries grounded in [runs.jsonl](runs.jsonl).
 **Change:** Built the FFmpeg filtergraph in `pipeline/assemble.py` with `asplit=2` on `voice_bus` and `loudnorm=I=-14:TP=-1:LRA=11`.
 **Result:** Rendered both `outputs/film_16x9.mp4` and `outputs/film_9x16.mp4` in 35.94s total.
 **Conclusion:** Clean automated mix.
+
+---
+
+## Experiment 7: Character-Specific TTS Voice Mapping
+
+**Date:** 2026-11-26
+**Stage:** `narration`
+**Hypothesis:** Mapping Menelik II to Charon, Taytu to Kore, and Antonelli to Fenrir will improve dialogue comprehension compared with one narrator.
+**Change:** Added `_VOICE_MAP` and character lookup logic in `pipeline/narration.py`.
+**Result:** The pipeline produces separate WAV files for every line, and `runs.jsonl` records speaker and voice parameters.
+**Conclusion:** Voice differentiation is reproducible, but listener preference still requires a completed audience test.
+
+---
+
+## Experiment 8: Cloudflare FLUX vs. External Keyframe Service
+
+**Date:** 2026-11-25
+**Stage:** `keyframes`
+**Hypothesis:** Four-step FLUX.1 Schnell generation is fast enough to create all seven scene anchors without a manual external agent.
+**Change:** Added optional Cloudflare API generation; otherwise exports `prompts.json`.
+**Result:** 7 successful keyframes in 21.43s, with no model errors logged.
+**Conclusion:** Cloudflare is practical for fast drafts, while exported prompts keep the stage usable without credentials.
+
+---
+
+## Experiment 9: Ken Burns vs. Wan 2.2 Motion
+
+**Date:** 2026-11-25 – 2026-11-26
+**Stage:** `shots`
+**Hypothesis:** Wan 2.2 may create more convincing motion, but FFmpeg Ken Burns is a faster review-cut fallback.
+**Change:** Added `--wan`, Kaggle/Hugging Face routes, and Ken Burns/slate fallbacks.
+**Result:** Wan 2.2 cost ~50.2 GPU minutes for 7 shots, averaging 430.28s each; FFmpeg assembly remained approximately 35.94s for both aspect ratios.
+**Conclusion:** Wan 2.2 provides stronger potential motion but is too slow for rapid iteration; Ken Burns is retained as the default.
+
+---
+
+## Experiment 10: 16:9 vs. 9:16 Assembly
+
+**Date:** 2026-11-25
+**Stage:** `assemble`
+**Hypothesis:** Rendering both aspect ratios from the same storyboard and filtergraph will expose fewer timing and subtitle regressions than maintaining separate cuts.
+**Change:** `pipeline/assemble.py` renders 16:9 and 9:16 with shared scenes, narration, music, loudness, and subtitle logic.
+**Result:** Both film outputs were rendered in the measured 35.94s assembly run.
+**Conclusion:** Shared assembly logic is more maintainable, but safe text placement still needs manual 9:16 visual review.

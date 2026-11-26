@@ -15,6 +15,17 @@ This film depicts real 19th-century historical figures from 1890 (*Emperor Menel
 | Character dialogue (`empress_taytu`) | Prebuilt synthetic TTS voice (`Kore`) | N/A (prebuilt synthetic voice) | 2026-11-26 | No voice cloning; dramatic interpretation |
 | Character dialogue (`count_antonelli`) | Prebuilt synthetic TTS voice (`Fenrir`) | N/A (prebuilt synthetic voice) | 2026-11-26 | No voice cloning; dramatic interpretation |
 
+## Viewer Consent and Test Materials
+
+- Synthetic renders of historical figures do not require living-person consent, but
+  release copy must disclose that likenesses are artistic interpretations.
+- Audience participants should receive the same disclosure and a plain-language
+  privacy notice before testing. Record only P1/P2/P3 identifiers unless a participant
+  explicitly consents to attribution.
+- No participant audio, face recording, or personal data should be committed to this
+  repository. Test summaries should contain only the comment, its interpretation,
+  and the resulting change.
+
 ## Model Licences
 
 | Model | Licence | Commercial use? | Notes |

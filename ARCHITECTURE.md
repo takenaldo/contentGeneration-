@@ -45,6 +45,21 @@ storyboard.json
 - `music.py` tries HF Inference API → Kaggle `musicgen-small` GPU notebook → local `facebook/musicgen-small` (`transformers`) → silent temp WAVs if dependencies are missing.
 - All blockers and resolutions are documented in [FAILURES.md](FAILURES.md).
 
+## Clean-Clone Reproducibility
+
+1. Python 3.10+, FFmpeg, and `ffprobe` must be available.
+2. Copy `.env.example` to `.env`; `.env` and `.kaggle/` are excluded by `.gitignore`.
+3. Install `requirements.txt`.
+4. Run `python start.py` for the complete stage sequence or a selected stage with
+   `python start.py --step <name>`.
+5. Use `--cut radio` or `--cut near-final` for review cuts and `--wan` for opt-in Wan
+   motion generation.
+
+Fallback behavior is intentional: missing keyframes become prompts/slates, missing
+shots become Ken Burns or slates, and missing music may become silent temp WAVs.
+This makes assembly possible after partial generation, while logs distinguish cached
+successes, provider success, and fallback behavior.
+
 ## Secrets & Logging
 
 - Secrets (`GEMINI_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `HF_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_API_TOKEN`) live in `.env` (git-ignored) and are loaded via `python-dotenv`. `HF_TOKEN` is used for authenticated Hugging Face Hub model weight downloads in Kaggle notebooks.

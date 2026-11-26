@@ -17,3 +17,17 @@ Measured latency and GPU/CPU time per stage from [runs.jsonl](runs.jsonl), with 
 - **Kaggle T4 GPU (`Wan2.2-TI2V-5B-Diffusers`):** ~7.2 minutes per shot at `512x288`, 33 frames, 20 steps (~50.2 minutes for 7 shots). Higher resolutions (`832x480`, 81 frames) hit `OutOfMemoryError` on 15 GB T4 VRAM.
 - **Cloudflare Workers AI (`@cf/black-forest-labs/flux-1-schnell`):** 7 keyframes generated in 21.43s total with zero rate-limit errors.
 - **Local Machine:** CPU-only (no NVIDIA GPU); FFmpeg 4.4.2.
+
+## Frontier and Alternative Comparison
+
+| Option | Result | Evidence |
+|--------|--------|----------|
+| Gemini Flash TTS vs. one-narrator consolidation | Character dialogue gives stronger dramatic distinction but adds API requests and rate-limit risk | `runs.jsonl` includes narration latency and 429 failures |
+| Hugging Face Inference vs. Kaggle GPU | HF serverless returned 403/400; Kaggle Hub downloads and CUDA execution worked | Music and shot entries in `runs.jsonl` |
+| Cloudflare FLUX.1 Schnell vs. manual/external keyframes | Cloudflare produced 7 keyframes in 21.43s | 7 successful keyframe log entries |
+| Wan 2.2 vs. FFmpeg Ken Burns | Wan was more generative but ~50 GPU minutes; Ken Burns is fast and deterministic | Kaggle logs and assembly timing |
+
+No commercial frontier-model quote or live pricing was available for ElevenLabs, Runway,
+OpenAI video, or an equivalent hosted TTS service. The `$0.00` values above describe
+observed free-tier/Kaggle use, not a claim that commercial services have identical
+quality or cost.

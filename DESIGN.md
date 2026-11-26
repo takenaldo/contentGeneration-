@@ -16,29 +16,52 @@
 
 ---
 
-## User Test 1 — Radio Cut
+## Audience Testing Status
 
-**Date:** Pending
-**Participants:** Not yet conducted
+The target audience is students and Ethiopian/African-history enthusiasts, with an
+additional quality check from digital-video viewers. The repository currently has
+informal reviewer comments, but it does **not** contain documented evidence of three
+separate people completing both cuts. Those records remain blank rather than being
+fabricated.
 
-| Participant | What they said | What will change |
-| ----------- | -------------- | ---------------- |
-| Pending     | —              | —                |
+## Radio-Cut Test Protocol
 
-**Changes made to storyboard:** Dialogue and delivery directions for Menelik II, Empress Taytu, and Count Antonelli should be reviewed during user testing for historical clarity and vocal differentiation.
+Recruit at least three participants from the stated audience. Give each participant
+the 16:9 radio cut and ask them to:
 
----
+1. Identify the clearest and least clear historical point.
+2. Record whether character changes are distinguishable by voice.
+3. Mark timing errors or places where the music masks dialogue.
+4. Choose one visual or pacing change that would materially improve understanding.
 
-## User Test 2 — Near-final Cut
+Log participants as P1–P3, not with personal names. Record the exact comment,
+whether the team agrees, and the storyboard or code change made as a result.
 
-**Date:** Pending
-**Participants:** Not yet conducted
+| Participant | Radio-cut evidence | What changed |
+|-------------|--------------------|--------------|
+| P1 | Pending | Pending |
+| P2 | Pending | Pending |
+| P3 | Pending | Pending |
 
-| Participant | What they said | What will change |
-| ----------- | -------------- | ---------------- |
-| Pending     | —              | —                |
+## Near-Final-Cut Test Protocol
 
-**Changes made:** —
+Recruit the same three participants or three additional audience members. Show the
+near-final cut and compare it with the radio cut. Ask about shot continuity, character
+likeness, pacing, historical clarity, and the epilogue.
+
+| Participant | Near-final evidence | What changed |
+|-------------|---------------------|--------------|
+| P1 | Pending | Pending |
+| P2 | Pending | Pending |
+| P3 | Pending | Pending |
+
+## Existing Informal Evidence
+
+The repository records that a first review said the room was too sunlit and the
+characters' faces were not close enough to identifiable historical figures. The
+reported second review said the video was better but still needed further editing.
+These comments informed a request for less dominant lighting and closer character
+likeness, but they do not constitute three-participant test records.
 
 ---
 
@@ -56,6 +79,39 @@ Each shot has a stated narrative and visual purpose:
 | `SC06` | Climax: "We Do Not Fear the Italians" | Locked-off framing on Taytu raising and lowering her hand in golden light.                              | Delivers the moral climax of the film: choosing war over a shameful treaty.                                                             |
 | `SC07` | The Final Break & Epilogue            | Slow pull-back as Menelik rises beside Taytu; fade to black with epilogue text.                         | Seals unified Ethiopian defiance and connects the 1890 confrontation to the 1896 victory at Adwa.                                       |
 
-We have shown reviewers the first version of video and they commented - The sunlit in the room and the face of the characters is not - The face of the charcters is not close enough to the real characters
+The strongest audience evidence available is that reviewers saw improvement between
+the first and second versions but still requested better character likeness and
+editing. That finding informed stronger character prompts and closer visual-continuity
+review. It is candid but limited: the repository does not contain evidence for three
+participants completing both required cuts.
 
-After we fixed the first version the reviewers find the second version better, - Better video but still needs more editing
+## Reflection and Learning
+
+The hardest technical problem was keeping a coherent, consistent pipeline while
+external providers changed, exhausted quotas, ran out of memory, or failed endpoints.
+The solution was staged caching, explicit fallback behavior, and FFmpeg as the local
+synchronization layer.
+
+The strongest audience lesson was that model output can improve materially without
+becoming historically convincing. A better-looking second version was still not enough
+for the reviewers, who asked for closer character likeness and further editing.
+
+## Practices Tested
+
+- **A practice that beat instinct:** Fast local FFmpeg fallbacks were expected to be
+  only temporary, but they proved more useful than repeated provider calls for radio
+  and near-final review. Evidence: `pipeline/shots.py` and the 35.94s assembly
+  measurement in `COSTS.md`.
+- **A practice that did not beat instinct:** Consolidating everything into a single
+  historical narrator initially appeared safer for free-tier TTS, but it weakened the
+  dialogue-driven dramatic format. The repository returned to character-specific lines;
+  evidence is the voice map and cache implementation in `pipeline/narration.py`.
+
+## Curiosity Beyond the Floor
+
+The project tested more than provider success: it compared 16:9 and 9:16 exports,
+radio and near-final assembly paths, Wan 2.2 against Ken Burns, and exact free-tier
+failure behavior. It also exported reusable keyframe prompts and FFmpeg filter scripts,
+making the intermediate stages inspectable outside the original pipeline.
+An extra-language benchmark is not documented and should not be claimed until
+Amharic/English pronunciation evidence is collected.
