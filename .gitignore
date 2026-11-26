@@ -1,0 +1,18 @@
+# Secrets — never commit
+.env
+.kaggle/
+
+# Virtual environment
+.venv/
+
+# Generated outputs (large files)
+outputs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db

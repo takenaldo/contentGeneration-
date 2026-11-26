@@ -1,0 +1,278 @@
+{
+  "project": {
+    "title": "The Treaty of Wuchale: A Line Drawn in Iron",
+    "language": "en",
+    "$schema": "./schema/storyboard.schema.json",
+    "logline": "",
+    "style_block": "",
+    "historical_setting": {
+      "location": "Imperial Reception Hall, Entoto / Addis Ababa, Ethiopia",
+      "date": "Late 1890 (1883 E.C.)",
+      "era": "Scramble for Africa / Reign of Emperor Menelik II"
+    },
+    "aspect_ratio": "16:9",
+    "estimated_runtime_seconds": 70.9,
+    "visual_style": "Cinematic historical drama, high-contrast chiaroscuro lighting, rich Ethiopian royal textiles, warm candle/sunbeam amber contrasted against cold metallic shadows",
+    "audio_score": {
+      "master_bpm": 68,
+      "key_signature": "D minor / Phrygian-inflected modal tension",
+      "tracks": [
+        {
+          "track_id": "MUS_01_TENSION",
+          "name": "Courtroom Undercurrent",
+          "timecode_start": "00:00",
+          "timecode_end": "01:12",
+          "fade_in_sec": 3.0,
+          "fade_out_sec": 1.5,
+          "crossfade_to": "MUS_02_DEFIANCE",
+          "instrumentation": [
+            "low cello drone",
+            "subtle Ethiopian masinko",
+            "soft pulse percussion"
+          ],
+          "arc": "Starts as a quiet drone in SC01, adds subtle pulse in SC02, swells slightly in SC03, and tightens with low brass in SC04 without cutting or resetting."
+        },
+        {
+          "track_id": "MUS_02_DEFIANCE",
+          "name": "Iron & Kebero",
+          "timecode_start": "01:12",
+          "timecode_end": "02:15",
+          "fade_in_sec": 1.5,
+          "fade_out_sec": 2.5,
+          "crossfade_to": null,
+          "instrumentation": [
+            "kebero drum",
+            "low strings",
+            "embilta horn"
+          ],
+          "arc": "Enters via crossfade at Taytu's intervention (SC05), builds steadily under her climax in SC06, and reaches a full crescendo across SC07 before fading out cleanly."
+        }
+      ]
+    }
+  },
+  "characters": [
+    {
+      "id": "menelik_ii",
+      "name": "Emperor Menelik II",
+      "role": "Emperor of Ethiopia",
+      "visual_notes": "Regal, composed, wearing a dark velvet cape embroidered with gold, white shamma, seated on a cushioned royal dais."
+    },
+    {
+      "id": "empress_taytu",
+      "name": "Empress Taytu Betul",
+      "role": "Empress Consort of Ethiopia",
+      "visual_notes": "Commanding presence, fine white netela draped over head and shoulders, piercing gaze, stillness that radiates authority."
+    },
+    {
+      "id": "count_antonelli",
+      "name": "Count Pietro Antonelli",
+      "role": "Italian Diplomatic Envoy",
+      "visual_notes": "Tailored 19th-century European diplomatic uniform with medals, rigid posture, holding the bilingual parchment of the Treaty of Wuchale."
+    }
+  ],
+  "timeline": [
+    {
+      "scene_id": "SC01",
+      "timecode_start": "00:00",
+      "timecode_end": "00:05",
+      "duration_seconds": 5,
+      "beat": "Establishing Tension",
+      "camera": {
+        "shot_type": "Wide Establishing Shot -> Slow Push-In",
+        "angle": "Eye-level, symmetrical framing",
+        "movement": "Slow dolly forward down the center of the hall"
+      },
+      "visual_description": "An flag of a stack of horizontal  green, yellow, just green, yellow and red stacked.  prominently in the avery little sunlit imperial reception hall at Entoto. Dust motes drift through shafts of golden afternoon a little sunlight cutting across the cavernous royal reception hall as Emperor Menelik II sits flanked by senior Rases and Empress Taytu, with Count Antonelli before the dais. make the king to be well visible",
+      "audio": {
+        "ambience": "Faint rustle of silk garments, distant wind outside palace walls, heavy room tone.",
+        "music": {
+          "track_id": "MUS_01_TENSION",
+          "state": "continue",
+          "layer_action": "establish_drone",
+          "cue": "Low cello drone with subtle masinko; no scene-end cut."
+        }
+      },
+      "dialogue": [],
+      "on_screen_text": "ADWA, But Why?"
+    },
+    {
+      "scene_id": "SC02",
+      "timecode_start": "00:05",
+      "timecode_end": "00:12.3",
+      "duration_seconds": 7.3,
+      "beat": "The Diplomatic Ultimatum",
+      "camera": {
+        "shot_type": "Medium Shot",
+        "angle": "Slightly low angle on Antonelli",
+        "movement": "Static with subtle rack focus to the parchment in his hand"
+      },
+      "visual_description": "Count Antonelli steps forward, tapping the Italian column of the treaty parchment with measured confidence.",
+      "audio": {
+        "ambience": "Crisp snap of parchment.",
+        "music": {
+          "track_id": "MUS_01_TENSION",
+          "state": "continue",
+          "layer_action": "add_soft_pulse",
+          "cue": "Keep cello/masinko bed unbroken; introduce soft pulse underneath dialogue."
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "count_antonelli",
+          "delivery": "Measured, formal, condescendingly polite",
+          "line": "Your Majesty, Rome cannot accept this. You must negotiate with foreign powers through the King of Italy."
+        }
+      ]
+    },
+    {
+      "scene_id": "SC03",
+      "timecode_start": "00:12.3",
+      "timecode_end": "00:23.1",
+      "duration_seconds": 10.8,
+      "beat": "Sovereignty Asserted",
+      "camera": {
+        "shot_type": "Medium Close-Up",
+        "angle": "Eye-level",
+        "movement": "Slow push-in as Menelik leans forward"
+      },
+      "visual_description": "Menelik rests his forearms on his knees, eyes locked onto Antonelli. Cut briefly to an insert shot of the Amharic script next to the Italian script on the parchment.",
+      "audio": {
+        "ambience": "Complete silence in the court.",
+        "music": {
+          "track_id": "MUS_01_TENSION",
+          "state": "continue",
+          "layer_action": "swell_strings",
+          "cue": "Continue unbroken bed; gently swell strings as Menelik asserts sovereignty."
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "menelik_ii",
+          "delivery": "Calm, deliberate, unmistakable authority",
+          "line": "Count Antonelli, I am not a child who signs his name blindly. The Amharic text says It's an option as an intermediary. not a chain."
+        }
+      ]
+    },
+    {
+      "scene_id": "SC04",
+      "timecode_start": "00:23.1",
+      "timecode_end": "00:30.9",
+      "duration_seconds": 7.8,
+      "beat": "European Arrogance",
+      "camera": {
+        "shot_type": "Close-Up",
+        "angle": "Over-the-shoulder from Menelik's perspective",
+        "movement": "Handheld micro-shake to reflect rising agitation"
+      },
+      "visual_description": "Antonelli's jaw tightens; the diplomatic mask slips, revealing imperial pride.",
+      "audio": {
+        "ambience": "Heavy breathing.",
+        "music": {
+          "track_id": "MUS_01_TENSION",
+          "state": "continue",
+          "layer_action": "add_low_brass_tension",
+          "cue": "Continue bed; add subtle low brass tension, then crossfade into MUS_02_DEFIANCE at scene tail."
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "count_antonelli",
+          "delivery": "Tight, defensive, invoking European prestige",
+          "line": "Your Majesty, Europe's great powers have already been notified. This is  intolerable."
+        }
+      ]
+    },
+    {
+      "scene_id": "SC05",
+      "timecode_start": "00:30.9",
+      "timecode_end": "00:42",
+      "duration_seconds": 11.1,
+      "beat": "Empress Taytu Intervenes",
+      "camera": {
+        "shot_type": "Two-Shot -> Rapid Push-In to Close-Up on Taytu",
+        "angle": "Slightly low angle looking up at the dais",
+        "movement": "Whip-pan / sharp cut from Menelik to Taytu as she speaks"
+      },
+      "visual_description": "Before Menelik can reply, Empress Taytu shifts forward. Her voice cuts through the hall like struck iron. Antonelli turns toward her, visibly startled.",
+      "audio": {
+        "ambience": "Sharp intake of breath from the court.",
+        "music": {
+          "track_id": "MUS_02_DEFIANCE",
+          "state": "crossfade_in",
+          "layer_action": "kebero_entry",
+          "cue": "Crossfade from MUS_01_TENSION; kebero pulse anchors Taytu's entry and holds across dialogue."
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "empress_taytu",
+          "delivery": "Sharp, piercing, unwavering",
+          "line": "We have also made our dignity known to the world. You speak as if Ethiopia has no honor. Ethiopia will never be anyone's protectorate!"
+        }
+      ]
+    },
+    {
+      "scene_id": "SC06",
+      "timecode_start": "00:42",
+      "timecode_end": "00:57.2",
+      "duration_seconds": 15.2,
+      "beat": "Climax: 'We Do Not Fear the Italians'",
+      "camera": {
+        "shot_type": "Wide Establishing Shot -> Slow Push-In",
+        "angle": "Eye-level, dead center",
+        "movement": "Locked-off, unflinching frame"
+      },
+      "visual_description": "Taytu raises one hand to silence him, then lowers it slowly. Light catches her eyes as she delivers the ultimatum.",
+      "audio": {
+        "ambience": "Dead silence.",
+        "music": {
+          "track_id": "MUS_02_DEFIANCE",
+          "state": "continue",
+          "layer_action": "build_percussion_and_strings",
+          "cue": "Continuous build through Taytu's speech\u2014no mid-line drops or abrupt resets."
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "empress_taytu",
+          "delivery": "Sharp, piercing, unwavering,  rises into thunderous resolve",
+          "line": "I am a woman, and I do not love war. Yet rather than accept this shameful treaty, we choose war! Tell your king: we can fight, and we do not fear the Italians."
+        }
+      ]
+    },
+    {
+      "scene_id": "SC07",
+      "timecode_start": "00:57.2",
+      "timecode_end": "01:10.9",
+      "duration_seconds": 13.7,
+      "beat": "The Final Break & Epilogue Title",
+      "camera": {
+        "shot_type": "Medium Wide Shot -> Fade to Black",
+        "angle": "Eye-level",
+        "movement": "Slow pull-back as Menelik rises beside Taytu"
+      },
+      "visual_description": "Antonelli stiffens, realizing the treaty is dead. Menelik stands slowly beside Taytu in unified defiance. Cut to black with historical epilogue text.",
+      "audio": {
+        "ambience": "Footsteps echoing as Antonelli bows stiffly and turns to exit.",
+        "music": {
+          "track_id": "MUS_02_DEFIANCE",
+          "state": "continue_and_outro",
+          "layer_action": "crescendo_to_fade",
+          "cue": "Build to full crescendo with embilta horn over final lines, then fade out cleanly on the epilogue."
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "count_antonelli",
+          "delivery": "Cold, formal warning",
+          "line": "If this is your final word, the consequences will be grave. Italy is a formidable power."
+        },
+        {
+          "speaker": "menelik_ii",
+          "delivery": "Final, resonant, echoing through the hall",
+          "line": "If your king wants friendship, strike out Article XVII. If he wants war, we are ready."
+        }
+      ]
+    }
+  ]
+}

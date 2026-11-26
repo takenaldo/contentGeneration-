@@ -1,0 +1,24 @@
+# Core utilities
+jsonschema>=4.0
+python-dotenv>=1.0
+
+# Google Gemini API (script, storyboard, TTS)
+google-genai>=1.0
+
+# HTTP client (Cloudflare Workers AI, etc.)
+httpx>=0.27
+
+# Audio processing
+pydub>=0.25
+
+# Progress bars and CLI helpers
+tqdm>=4.66
+click>=8.1
+
+# Music generation (Meta MusicGen via Hugging Face Transformers)
+torch>=2.2
+transformers>=4.40
+scipy>=1.11
+
+# Kaggle API (programmatic GPU execution for Wan 2.2)
+kaggle>=1.6

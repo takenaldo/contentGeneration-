@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "storyboard.schema.json",
+  "title": "Storyboard",
+  "description": "The contract between every pipeline stage.",
+  "type": "object",
+  "required": ["project", "characters", "timeline"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["title", "language", "aspect_ratio", "estimated_runtime_seconds", "visual_style"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 },
+        "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16", "1:1"] },
+        "estimated_runtime_seconds": { "type": "number", "minimum": 1 },
+        "visual_style": { "type": "string" },
+        "audio_score": {
+          "type": "object",
+          "properties": {
+            "master_bpm": { "type": "integer" },
+            "key_signature": { "type": "string" },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["track_id", "timecode_start", "timecode_end"],
+                "properties": {
+                  "track_id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "timecode_start": { "type": "string" },
+                  "timecode_end": { "type": "string" },
+                  "fade_in_sec": { "type": "number", "minimum": 0 },
+                  "fade_out_sec": { "type": "number", "minimum": 0 },
+                  "instrumentation": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "arc": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "visual_notes": { "type": "string" },
+          "voice": { "type": "string" }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "timecode_start", "timecode_end", "duration_seconds", "visual_description"],
+        "properties": {
+          "scene_id": { "type": "string" },
+          "timecode_start": { "type": "string" },
+          "timecode_end": { "type": "string" },
+          "duration_seconds": { "type": "number", "minimum": 1 },
+          "beat": { "type": "string" },
+          "camera": {
+            "type": "object",
+            "properties": {
+              "shot_type": { "type": "string" },
+              "angle": { "type": "string" },
+              "movement": { "type": "string" }
+            }
+          },
+          "visual_description": { "type": "string" },
+          "dialogue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["speaker", "line"],
+              "properties": {
+                "speaker": { "type": "string" },
+                "delivery": { "type": "string" },
+                "line": { "type": "string" }
+              }
+            }
+          },
+          "on_screen_text": { "type": "string" }
+        }
+      }
+    }
+  }
+}
